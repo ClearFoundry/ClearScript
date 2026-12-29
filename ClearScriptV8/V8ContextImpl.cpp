@@ -5015,7 +5015,7 @@ void V8ContextImpl::Verify(const V8IsolateImpl::ExecutionScope& isolateExecution
         if (value.GetLength() > 0)
         {
             message = std::move(value);
-            stackOverflow = (strcmp(message.ToUTF8().c_str(), "RangeError: Maximum call stack size exceeded") == 0);
+            stackOverflow = (message == SL("RangeError: Maximum call stack size exceeded"));
         }
         else if (!hException->IsObject())
         {

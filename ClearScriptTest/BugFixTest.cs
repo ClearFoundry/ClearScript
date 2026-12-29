@@ -2067,6 +2067,15 @@ namespace Microsoft.ClearScript.Test
             engine.CollectGarbage(true);
         }
 
+        [TestMethod, TestCategory("BugFix")]
+        public void BugFix_V8_UnpairedSurrogateInErrorMessage()
+        {
+            TestUtil.AssertException<ScriptEngineException>(() => engine.Evaluate(@"JSON.parse('\u{1F600} hello')"));
+            TestUtil.AssertException<ScriptEngineException>(() => engine.Execute(@"throw new Error('\uD83D hello')"));
+            TestUtil.AssertException<ScriptEngineException>(() => engine.Execute(@"throw '\uD83D hello'"));
+            Assert.AreEqual(3, engine.Evaluate("1 + 2"));
+        }
+
         // ReSharper restore InconsistentNaming
 
         #endregion
